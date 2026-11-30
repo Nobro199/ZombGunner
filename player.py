@@ -74,12 +74,15 @@ class Player():
     def colli(self,zombies):
         #start ticks
         now=pygame.time.get_ticks()
+    
         
         #timer does not keep resetting
         if now<self.inv_start:
             return False
         
         if pygame.sprite.spritecollide(self,zombies,False):
+            fart=pygame.mixer.Sound('fart.wav')
+            fart.play()
             self.lives-=1
             self.inv_start=now+self.inv_ms
             return True

@@ -111,6 +111,8 @@ class Spawner(pygame.sprite.Sprite): #make modes changing speed and spawner coun
             self.hp-=len(hits)
             if self.hp<=0:
                 self.kill()
+                fart=pygame.mixer.Sound('fart.wav')
+                fart.play()
 
     def draw(self,screen,camerax,cameray):
         drawx=self.rect.x-camerax
