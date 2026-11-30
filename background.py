@@ -47,16 +47,16 @@ class BG(pygame.sprite.Sprite):
                 [e,f,f,f,h,f,f,f,f,f,f,e,f,f,f,f,f,f,f,f,f,f,e],
                 [r,b,b,b,i,b,b,b,b,b,b,i,b,b,b,b,b,b,s,s,s,b,l]
             ]
-            w1=Wall(0,0,64,(23*64))
-            self.walls.add(w1)
-            w2=Wall(0,0,(12*64),64)
-            self.walls.add(w2)
-            w3=Wall(64*4,0,(1*64),(64*2))
-            self.walls.add(w3)
-            w4=Wall((0),(5*64),(4*64),(64*1))
-            self.walls.add(w4)
+            #loop over all the tiels
+            for r in range(len(self.tile_matrix)):
+                for c in range(len(self.tile_matrix[r])):
+                    #if the tile isn't an f tile, then make it a wall
+                    if self.tile_matrix[r][c]!=f:
+                        self.walls.add(Wall(c*self.ts,r*self.ts,self.ts,self.ts))
             
             
+
+
     def make_bg(self):
         self.bg=pygame.Surface(self.size)
         

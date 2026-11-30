@@ -29,16 +29,12 @@ class Bullet(pygame.sprite.Sprite):
         self.y-=self.speed*sin(self.theta*pi/180)
         self.rect.center=(self.x,self.y)
         
-        hit_zombies = pygame.sprite.spritecollide(self,zombies,False)
+        hit_zombies=pygame.sprite.spritecollide(self,zombies,False)
         #loop through list and if collides, kill
-        for zombie in hit_zombie:
+        for zombie in hit_zombies:
             if zombie.rect.colliderect(self.rect):
                 self.kill()
                 zombie.kill()
-        
-#         ############DETETE AFTER MAKING ENEMY CLASS
-#         if self.rect.colliderect(player.brect):
-#                 player.og=(randint(0,500),randint(0,500))
                 
         
     

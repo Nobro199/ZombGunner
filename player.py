@@ -5,7 +5,7 @@ from enemy import Zombie
 
 class Player():
     def __init__(self,x,y,bullets):
-        #make player
+        #make player default settings        
         self.x=x
         self.y=y
         self.speedx=0
@@ -13,33 +13,37 @@ class Player():
         self.theta=0
         self.flag=False
         self.image=pygame.Surface((52,43),pygame.SRCALPHA)
+        #default for lives and invinsibility timer
+        self.lives=5
+        self.inv_start=0
+        self.inv_ms=3000
+        
         
         #blit image on image and face
         self.ss=pygame.image.load('spritesheet_characters.png')
         self.area=(110,132,52,43)
         self.image.blit(self.ss,(0,0),self.area)
-        self.rect=self.image.get_rect()
+        self.rect=self.image.get_rect(center=(x,y))
         self.bullets=bullets
         self.ogimage=self.image
-        #enemy
-        self.bimage=pygame.Surface((35,43),pygame.SRCALPHA)
-        self.barea=(424,0,35,43)
-        self.bimage.blit(self.ss,(0,0),self.barea)
-        self.brect=self.bimage.get_rect()
-        self.og=(400,400)
+       
         
     
     def draw(self,screen,camerax,cameray):
+        #get time
+        now=pygame.time.get_ticks()
         
+        #blink every 100ms to prove invinsible
+        if now<self.inv_start and (now//100)%2 ==0:
+            return
+        
+        #make rotated variable separate for bugs
+        rotimage=pygame.transform.rotate(self.ogimage, self.theta)
         #update player position
-        self.image=pygame.transform.rotate(self.ogimage,self.theta)
-        self.rect=self.image.get_rect(center=(self.x,self.y))
-        screen.blit(self.image,(self.rect.x - camerax, self.rect.y - cameray))
+        drawrect=rotimage.get_rect(center=(self.x,self.y))
+        screen.blit(rotimage,(drawrect.x-camerax,drawrect.y-cameray))
         
-        self.brect.center=self.og
-        screen.blit(self.bimage,(self.brect.x-camerax,self.brect.y-cameray))
-        
-        
+               
         
         
     def update(self):
@@ -48,18 +52,10 @@ class Player():
         self.rect.center=(self.x,self.y)
         self.rect.centerx=round(self.x)
         self.rect.centery=round(self.y)
-        
         print(self.x)
         print(self.y)
-        if self.flag==True:
-            bullet=Bullet(self.x,self.y,self.theta)
-            self.bulletrect=bullet.rect
-            self.bullets.add(bullet)
-            self.flag=False
-      
-      
-        
-        
+
+ 
     def checkm(self,camerax,cameray):
             self.x=self.rect.centerx
             self.y=self.rect.centery
@@ -75,11 +71,19 @@ class Player():
             
             
     
-    def colli(self):
-        z=False
-        if self.rect.colliderect(self.brect):
-            z=True
-        return z
+    def colli(self,zombies):
+        #start ticks
+        now=pygame.time.get_ticks()
+        
+        #timer does not keep resetting
+        if now<self.inv_start:
+            return False
+        
+        if pygame.sprite.spritecollide(self,zombies,False):
+            self.lives-=1
+            self.inv_start=now+self.inv_ms
+            return True
+        return False
 
         
     
