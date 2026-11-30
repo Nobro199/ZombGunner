@@ -50,22 +50,30 @@ class Player():
     
         #update rectangle
         self.rect.center=(self.x,self.y)
+        #round x and y so that doesnt go through wall
         self.rect.centerx=round(self.x)
         self.rect.centery=round(self.y)
+        #print corrdinates
         print(self.x)
         print(self.y)
 
- 
+     #check where mouse is
     def checkm(self,camerax,cameray):
+            #define self coordinates
             self.x=self.rect.centerx
             self.y=self.rect.centery
+            #create mouse coord variables at mouse pos
             mousex,mousey=pygame.mouse.get_pos()
+            #ofset coordinates by camera view
             screenx=self.x-camerax
             screeny=self.y-cameray
+            #also offset delta
             deltax=mousex-screenx
             deltay=mousey-screeny
+            #trig using atan2 to be percise
             phi=atan2(-deltay,deltax)
             self.theta=phi*180/pi
+            #more rounding just in case
             self.rect.centerx=round(self.x)
             self.rect.centery=round(self.y)
             
@@ -76,14 +84,17 @@ class Player():
         now=pygame.time.get_ticks()
     
         
-        #timer does not keep resetting
+        #timer does not keep resetting if more zombies collide
         if now<self.inv_start:
             return False
         
+        #if player collides with zombie
         if pygame.sprite.spritecollide(self,zombies,False):
+            #fart soounds abd minus lives
             fart=pygame.mixer.Sound('fart.wav')
             fart.play()
             self.lives-=1
+            #start invinsibility and continuous timer
             self.inv_start=now+self.inv_ms
             return True
         return False

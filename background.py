@@ -8,11 +8,13 @@ class BG(pygame.sprite.Sprite):
         self.walls=walls
         self.player=player
         self.screen=screen
+        #for future use...levels. Create if to make new level settings
         if level==1:
             self.ts=64
             self.width=self.ts*23
             self.height=self.ts*12
             self.size=(self.width,self.height)
+            #each cariable is a tile 
             a=pygame.image.load(r"Tiles\tile_118.png")
             b=pygame.image.load(r"Tiles\tile_120.png")
             c=pygame.image.load(r"Tiles\tile_121.png")
@@ -33,6 +35,7 @@ class BG(pygame.sprite.Sprite):
             r=pygame.image.load(r"Tiles\tile_145.png")
             s=pygame.image.load(r"Tiles\tile_86.png")
             
+            #tile matrix
             self.tile_matrix=[
                 [a,b,b,b,c,b,b,b,c,b,b,b,b,c,b,b,b,b,b,c,b,b,d],
                 [e,f,f,f,g,f,f,f,e,f,f,f,f,e,o,p,q,f,f,e,f,f,e],
@@ -59,7 +62,7 @@ class BG(pygame.sprite.Sprite):
 
     def make_bg(self):
         self.bg=pygame.Surface(self.size)
-        
+        #make background one tile at a time over matrix
         for r in range(len(self.tile_matrix)):
             for c in range(len(self.tile_matrix[r])):
                 self.bg.blit(self.tile_matrix[r][c], (c*self.ts,r*self.ts))

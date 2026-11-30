@@ -54,6 +54,7 @@ class Zombie(pygame.sprite.Sprite):
                 phi=atan2(-deltay,deltax)
                 self.theta=phi*180/pi
                 
+                #multiply the angle zombie facing by speed
                 dx=self.speed*cos(phi)
                 dy=-self.speed*sin(phi)
                 
@@ -83,43 +84,59 @@ class Zombie(pygame.sprite.Sprite):
                     self.y=self.rect.centery
               
               
-class Spawner(pygame.sprite.Sprite): #make modes changing speed and spawner count/health
+class Spawner(pygame.sprite.Sprite): #make modes changing speed and spawner count/health and zombie speed
     def __init__(self,x,y,hp,delay,zspeed):
         super().__init__()
+        #define called var
         self.x=x
         self.y=y
         self.hp=hp
         self.max_hp=hp
         self.delay=delay
         self.zspeed=zspeed
+        #create tick for spawner
         self.last_spawn=pygame.time.get_ticks()
-
+        #create and draw the spawners. Just basic circle shape, loading pic is too much work
         self.image=pygame.Surface((48,48),pygame.SRCALPHA)
         pygame.draw.circle(self.image,(90,0,120),(24,24),24)
         pygame.draw.circle(self.image,(180,0,255),(24,24),14)
         self.rect=self.image.get_rect(center=(x,y))
 
-    def update(self,zombies,bullets,maxzombies=50):
+    def update(self,zombies,bullets,maxzombies=50): #max cap of 50 zombies
+        #ticks start immediately to create zombie
         now=pygame.time.get_ticks()
-
+        #once current time is more than the spawner delay AND no more than max zombies, spawn
         if now-self.last_spawn>=self.delay and len(zombies)<maxzombies:
+            #add new zombie to group
             zombies.add(Zombie(self.x+randint(-50,50),self.y+randint(-50,50),bullets,self.zspeed))
+            #reset timer
             self.last_spawn=now
 
+        #contact list when bullets collide with spawner
         hits=pygame.sprite.spritecollide(self,bullets,True)
         if hits:
+            #subtract health by amount of hits
             self.hp-=len(hits)
+            #once health 0, kill
             if self.hp<=0:
                 self.kill()
+                #more farts
                 fart=pygame.mixer.Sound('fart.wav')
                 fart.play()
 
+    
     def draw(self,screen,camerax,cameray):
+        #more offsetting cuz this kept causing problems
         drawx=self.rect.x-camerax
         drawy=self.rect.y-cameray
         screen.blit(self.image,(drawx,drawy))
-
+        #create visual healthbar
         wid=48
+        #create another bar that is a fraction of max
         fill=int(wid*(self.hp/self.max_hp))
+        #red for all of it
         pygame.draw.rect(screen,(200,0,0),(drawx,drawy-10,wid,6))
-        pygame.draw.rect(screen,(0,220,0),(drawx,drawy-10,fill,6))
+        #green for health remaining
+        pygame.draw.rect(screen,(0,220,0),(drawx,drawy-10,fill,6)) 
+        
+        
