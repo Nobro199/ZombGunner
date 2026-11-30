@@ -5,7 +5,7 @@ Created by Noah Guerrero - 3rd Period Elsberry
 ## Gameplay
 A survival RPG game where you locate and destroy zombie spawners around a zombie-infested house. Depending on your desired difficulty level, you'll have a limited amount of lives to shoot down a certain amount of spawners. But beware, the zombies get quicker and quicker!!
   
-**3 Difficulty Modes:** Choose from Easy, Medium, or Hard!!  
+**3 Difficulty Modes:** Choose from Easy, Medium, or Hard!! Adjusts zombie speed, zombies spawned, spawner count, spawner health, and life count.
 **Cursor-Controlled Aiming:** Use your mouse to control where to shoot.  
 **Continuous Map:** Move around a vast tilemap to take cover from the zombies...they can smell you!  
 **Combat-Survival:** With only 3 bullets to shoot at a time, ration them wisely. If you do get hit, you'll be given 3 seconds of invincibility to recover.  
