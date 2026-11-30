@@ -20,5 +20,24 @@ Controls:
 | **1 / 2 / 3** | Select Easy / Medium / Hard on the difficulty menu |
 | **Space** | Exit from the Win / Game Over screen |
 
-Gameplay preview:
+## Gameplay preview:
 <img width="1145" height="906" alt="Screenshot 2026-11-30 015816" src="https://github.com/user-attachments/assets/85fdc850-e422-493b-928b-416d24c44c5e" />
+
+---
+## Points Earned  
+---
+(2) Mouse Events  
+(2) Keyboard Events  
+(2) Tiled Background  
+(2) Sound Blaster  
+(4) Multiple Levels  
+(4) Use of Trig  
+(2) Projectile gameplay  
+(4) NPC Intelligent Movement  
+(2) Fancy Font Text  
+(2) Multiple Screens  
+(4) Wall Collision - this was really hard to figure out  
+(2) Background Music  
+(1) Helped Others  
+  
+Total Points (33)
